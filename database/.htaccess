@@ -1,0 +1,4 @@
+# SQL files and setup scripts must not be downloadable.
+<FilesMatch "(?i)\.sql$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,181 @@
+/* =========================================================
+   GLOBAL.CSS  -  shared by the public site AND admin dashboard
+   Palette: Navy, Warm Gold, Light Cream, White
+   Load AFTER Bootstrap 5 CSS.
+   ========================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  --navy-900: #0a1428;
+  --navy-800: #0f1f3d;
+  --navy-700: #16294f;
+  --navy-600: #1f3868;
+  --gold:       #c9a24d;
+  --gold-light: #e2c688;
+  --gold-dark:  #a8832f;
+  --cream:      #faf6ec;
+  --cream-dark: #f1ead8;
+  --white:      #ffffff;
+  --text:       #2b3245;
+  --text-muted: #6b7388;
+  --border:     #e6dfcc;
+
+  --success: #2e8b57;
+  --warning: #d98e04;
+  --danger:  #c0392b;
+  --info:    #2a6fb0;
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius:    .75rem;
+  --radius-sm: .5rem;
+  --shadow-sm: 0 2px 8px rgba(10, 20, 40, .06);
+  --shadow:    0 8px 28px rgba(10, 20, 40, .10);
+  --shadow-lg: 0 18px 48px rgba(10, 20, 40, .18);
+  --transition: .3s ease;
+
+  /* Bootstrap overrides */
+  --bs-primary: var(--navy-800);
+  --bs-primary-rgb: 15, 31, 61;
+  --bs-body-font-family: var(--font-body);
+  --bs-body-color: var(--text);
+  --bs-link-color: var(--navy-700);
+  --bs-link-hover-color: var(--gold-dark);
+}
+
+/* ---------- 2. Base ---------- */
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--text); background: var(--white); line-height: 1.7; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); color: var(--navy-800); font-weight: 700; line-height: 1.25; }
+a { text-decoration: none; transition: color var(--transition); }
+img { max-width: 100%; height: auto; }
+::selection { background: var(--gold); color: var(--navy-900); }
+
+/* ---------- 3. Utilities ---------- */
+.bg-navy   { background: var(--navy-800) !important; }
+.bg-navy-dark { background: var(--navy-900) !important; }
+.bg-cream  { background: var(--cream) !important; }
+.bg-gold   { background: var(--gold) !important; }
+.text-navy { color: var(--navy-800) !important; }
+.text-gold { color: var(--gold) !important; }
+.border-gold { border-color: var(--gold) !important; }
+.section-padding { padding: 5rem 0; }
+.rounded-lg { border-radius: var(--radius) !important; }
+.shadow-soft { box-shadow: var(--shadow) !important; }
+.object-cover { object-fit: cover; width: 100%; height: 100%; }
+
+/* ---------- 4. Section headings ---------- */
+.section-title { text-align: center; margin-bottom: 3rem; }
+.section-title .eyebrow {
+  display: inline-block; color: var(--gold-dark); font-size: .8rem; font-weight: 600;
+  letter-spacing: .25em; text-transform: uppercase; margin-bottom: .5rem;
+}
+.section-title h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: .75rem; }
+.section-title .divider { width: 70px; height: 3px; background: var(--gold); margin: 1rem auto 0; border-radius: 2px; }
+.section-title p { color: var(--text-muted); max-width: 620px; margin: 1rem auto 0; }
+
+/* ---------- 5. Buttons ---------- */
+.btn { font-weight: 500; border-radius: var(--radius-sm); transition: all var(--transition); }
+.btn-gold {
+  background: var(--gold); border: 1px solid var(--gold); color: var(--navy-900);
+  padding: .65rem 1.6rem; letter-spacing: .03em;
+}
+.btn-gold:hover, .btn-gold:focus { background: var(--gold-dark); border-color: var(--gold-dark); color: var(--white); transform: translateY(-2px); box-shadow: var(--shadow); }
+.btn-navy { background: var(--navy-800); border: 1px solid var(--navy-800); color: var(--white); padding: .65rem 1.6rem; }
+.btn-navy:hover, .btn-navy:focus { background: var(--navy-600); border-color: var(--navy-600); color: var(--white); transform: translateY(-2px); box-shadow: var(--shadow); }
+.btn-outline-gold { border: 1px solid var(--gold); color: var(--gold-dark); background: transparent; padding: .65rem 1.6rem; }
+.btn-outline-gold:hover { background: var(--gold); color: var(--navy-900); }
+.btn-outline-light-gold { border: 1px solid var(--gold-light); color: var(--white); background: transparent; padding: .65rem 1.6rem; }
+.btn-outline-light-gold:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-900); }
+
+/* ---------- 6. Cards ---------- */
+.card-luxe {
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); transition: transform var(--transition), box-shadow var(--transition); overflow: hidden;
+}
+.card-luxe:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.card-luxe .card-img-wrap { overflow: hidden; aspect-ratio: 4 / 3; }
+.card-luxe .card-img-wrap img { transition: transform .6s ease; }
+.card-luxe:hover .card-img-wrap img { transform: scale(1.07); }
+.price-tag { color: var(--gold-dark); font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; }
+.price-tag small { color: var(--text-muted); font-family: var(--font-body); font-size: .8rem; font-weight: 400; }
+
+/* ---------- 7. Forms ---------- */
+.form-control, .form-select {
+  border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .65rem .9rem; background-color: var(--white);
+}
+.form-control:focus, .form-select:focus { border-color: var(--gold); box-shadow: 0 0 0 .2rem rgba(201, 162, 77, .2); }
+.form-label { font-weight: 500; color: var(--navy-800); font-size: .9rem; }
+.form-check-input:checked { background-color: var(--gold); border-color: var(--gold); }
+
+/* ---------- 8. Status badges (match the database ENUM values) ---------- */
+.status-badge, [class*="status-"].badge {
+  display: inline-block; padding: .35em .85em; border-radius: 50rem; font-size: .75rem; font-weight: 600; letter-spacing: .02em;
+}
+.status-available, .status-active, .status-confirmed, .status-paid, .status-completed { background: rgba(46,139,87,.12); color: var(--success); }
+.status-pending { background: rgba(217,142,4,.14); color: var(--warning); }
+.status-booked { background: rgba(42,111,176,.12); color: var(--info); }
+.status-maintenance, .status-cancelled, .status-inactive { background: rgba(192,57,43,.12); color: var(--danger); }
+.status-refunded { background: rgba(107,115,136,.15); color: var(--text-muted); }
+/* Completed uses a navy tint to differ from Confirmed */
+.status-completed { background: rgba(15,31,61,.10); color: var(--navy-700); }
+
+/* ---------- 9. Tables (used heavily in admin) ---------- */
+.table-luxe { margin-bottom: 0; }
+.table-luxe thead th {
+  background: var(--cream); color: var(--navy-800); font-size: .78rem; text-transform: uppercase;
+  letter-spacing: .06em; border-bottom: 2px solid var(--gold); white-space: nowrap;
+}
+.table-luxe tbody td { vertical-align: middle; border-color: var(--cream-dark); }
+.table-luxe tbody tr:hover { background: rgba(201,162,77,.06); }
+
+/* ---------- 10. Modals & SweetAlert ---------- */
+.modal-content { border: 0; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.modal-header { background: var(--navy-800); color: var(--white); border-radius: var(--radius) var(--radius) 0 0; }
+.modal-header .modal-title { color: var(--white); }
+.modal-header .btn-close { filter: invert(1); }
+.swal2-popup { font-family: var(--font-body); border-radius: var(--radius) !important; }
+.swal2-title { font-family: var(--font-heading) !important; color: var(--navy-800) !important; }
+
+/* ---------- 11. Misc components ---------- */
+.icon-circle {
+  width: 64px; height: 64px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--cream); color: var(--gold-dark); font-size: 1.6rem; border: 1px solid var(--gold-light);
+  transition: all var(--transition);
+}
+.icon-circle:hover { background: var(--gold); color: var(--navy-900); }
+.rating-stars { color: var(--gold); }
+.page-banner {
+  background: linear-gradient(rgba(10,20,40,.78), rgba(10,20,40,.78)), var(--navy-800) center/cover no-repeat;
+  color: var(--white); padding: 6rem 0 4rem; text-align: center;
+}
+.page-banner h1 { color: var(--white); }
+.page-banner .breadcrumb { justify-content: center; margin: 0; }
+.page-banner .breadcrumb-item, .page-banner .breadcrumb-item a { color: var(--gold-light); }
+.page-banner .breadcrumb-item.active { color: var(--white); }
+.page-banner .breadcrumb-item + .breadcrumb-item::before { color: var(--gold-light); }
+
+#backToTop {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; width: 46px; height: 46px; border-radius: 50%; border: 0;
+  background: var(--gold); color: var(--navy-900); box-shadow: var(--shadow); z-index: 1040;
+  opacity: 0; visibility: hidden; transition: all var(--transition);
+}
+#backToTop.show { opacity: 1; visibility: visible; }
+#backToTop:hover { background: var(--navy-800); color: var(--gold); }
+
+/* Scroll-reveal animation (toggled by global.js) */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ---------- 12. Responsive ---------- */
+@media (max-width: 991.98px) { .section-padding { padding: 3.5rem 0; } }
+@media (max-width: 575.98px) {
+  .section-padding { padding: 2.75rem 0; }
+  .page-banner { padding: 5rem 0 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
