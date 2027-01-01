@@ -50,7 +50,9 @@ function createPayment($conn) {
 // UPDATE
 function updatePayment($conn) {
     $id = (int)($_POST['id'] ?? 0);
-    if (!getRow($conn, 'payments', $id)) return failure('Payment not found.', 404);
+    $old = getRow($conn, 'payments', $id);
+    if (!$old) return failure('Payment not found.', 404);
+    if ($old['status'] === 'Refunded') return failure('A refunded payment cannot be edited.');
 
     $data   = payment_input();
     $errors = validate_payment($data, $id);

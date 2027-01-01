@@ -17,13 +17,13 @@
     /* Booking search: today is the minimum check-in; check-out must be after check-in */
     const $in = $('#checkIn'), $out = $('#checkOut');
     if ($in.length && $out.length) {
-      const iso = (d) => d.toISOString().split('T')[0];
+      const iso = (d) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
       const today = new Date();
       const tomorrow = new Date(today.getTime() + 86400000);
       $in.attr('min', iso(today)).val(iso(today));
       $out.attr('min', iso(tomorrow)).val(iso(tomorrow));
       $in.on('change', function () {
-        const next = new Date(new Date(this.value).getTime() + 86400000);
+        const next = new Date(this.value + 'T00:00:00'); next.setDate(next.getDate() + 1);
         $out.attr('min', iso(next));
         if (!$out.val() || new Date($out.val()) <= new Date(this.value)) $out.val(iso(next));
       });
@@ -131,7 +131,7 @@
         $('#sumTotal').text(HMS.formatMoney(price * n));
         $('#bkOut')[0].setCustomValidity(n > 0 || !$('#bkOut').val() ? '' : 'Check-out must be after check-in');
       }
-      const iso = (d) => d.toISOString().split('T')[0];
+      const iso = (d) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
       const today = iso(new Date());
       $('#bkIn').attr('min', today);
       $('#bkIn, #bkOut, #bkRoom').on('input change', function () {
